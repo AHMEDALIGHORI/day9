@@ -5,6 +5,8 @@
 - Architecture diagram: architecture_diagram.md
 - Working POC API: expense_categorization_api.py
 - API experiment payload: sample_expense_request.json
+- Postman collection: postman_collection.json
+- PowerShell test script: test_api.ps1
 
 ## Chosen Technology (Short Explanation)
 This POC uses a hybrid approach: lightweight keyword hints + Scikit-learn Pipeline with Logistic Regression.
@@ -36,6 +38,17 @@ curl -X POST "http://127.0.0.1:8002/categorize" -H "Content-Type: application/js
 - GET /
 - GET /model-info
 - POST /categorize
+
+## Postman Testing
+1. Import postman_collection.json.
+2. Keep base_url as http://127.0.0.1:8002.
+3. Run Health Check, Model Info, and Categorize Expense requests.
+
+## PowerShell Testing
+Run this from the Day 9 folder:
+```powershell
+./test_api.ps1
+```
 
 ## Example Output
 ```json

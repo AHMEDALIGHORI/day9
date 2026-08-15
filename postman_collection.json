@@ -1,0 +1,96 @@
+{
+  "info": {
+    "_postman_id": "day9-expense-categorization-collection",
+    "name": "Day 9 - Smart Expense Categorization API",
+    "description": "Postman collection for Day 9 POC expense categorization endpoints.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Model Info",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/model-info",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "model-info"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Categorize Expense",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"note\": \"Paid monthly electricity bill for shop\",\n  \"amount\": 9800,\n  \"payment_mode\": \"bank\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/categorize",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "categorize"
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Contains categorization fields\", function () {",
+              "  var data = pm.response.json();",
+              "  pm.expect(data).to.have.property('predicted_category');",
+              "  pm.expect(data).to.have.property('confidence');",
+              "  pm.expect(data).to.have.property('top_suggestions');",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8002"
+    }
+  ]
+}
